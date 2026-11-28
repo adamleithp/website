@@ -47,5 +47,9 @@
     "unist-util-visit": "^5.0.0",
     "vite": "^8.4.0",
     "yaml": "^2.9.1"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@9.15.5"
 }
