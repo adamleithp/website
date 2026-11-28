@@ -1,32 +1,28 @@
+import { Radio } from "@base-ui/react/radio";
 import * as React from "react";
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { cn } from "@/lib/utils";
 
-export const RadioGroupItem = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item> & {
-    hidden?: boolean;
-  }
->(({ className, hidden = false, ...props }, ref) => {
+export function RadioGroupItem({
+  className,
+  hidden = false,
+  ...props
+}: React.ComponentProps<typeof Radio.Root> & { hidden?: boolean }) {
   return (
-    <RadioGroupPrimitive.Item
-      ref={ref}
+    <Radio.Root
       className={cn(
-        "rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ",
+        "flex items-center justify-center rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
-        hidden ? "visually-hidden opacity-0" : "size-4"
+        hidden ? "visually-hidden opacity-0" : "size-4",
       )}
       {...props}
     >
-      {/* <RadioGroupPrimitive.Indicator className="flex items-center justify-center" /> */}
-      <RadioGroupPrimitive.Indicator
+      <Radio.Indicator
         className={
           hidden
             ? "visually-hidden opacity-0"
-            : "flex items-center justify-center w-full h-full relative after:content-[''] after:block after:w-[11px] after:h-[11px] after:rounded-[50%] after:bg-red-500"
+            : "flex size-full items-center justify-center data-unchecked:hidden after:block after:size-[9px] after:rounded-full after:bg-red-500 after:content-['']"
         }
       />
-    </RadioGroupPrimitive.Item>
+    </Radio.Root>
   );
-});
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
+}

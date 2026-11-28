@@ -1,4 +1,3 @@
-"use client";
 
 import { pricingData } from "./pricing-data";
 import { RadioGroup } from "./radio-group";

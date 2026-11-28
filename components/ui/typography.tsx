@@ -1,127 +1,111 @@
 import { cn } from "@/lib/utils";
-import React, { PropsWithChildren } from "react";
-import { Separator } from "./separator";
 import { ArrowUpRight } from "lucide-react";
+import type { ComponentProps } from "react";
 
-interface Props extends PropsWithChildren {
-  className?: string;
-}
-// Define custom components with Tailwind classes
-export function H1({ className, ...props }: Props) {
+export function H1({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
-      className={cn(
-        "scroll-m-20 text-3xl font-extrabold tracking-normal lg:text-4xl",
-        className
-      )}
+      className={cn("scroll-m-20 text-xl font-bold tracking-tight", className)}
       {...props}
     />
   );
 }
-export function H2({ className, ...props }: Props) {
+export function H2({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
       className={cn(
-        "scroll-m-20 pb-2 text-2xl font-semibold tracking-normal !mt-8 first:mt-0",
-        className
+        "scroll-m-20 text-base font-semibold mt-8 first:mt-0",
+        className,
       )}
       {...props}
     />
   );
 }
-export function H3({ className, ...props }: Props) {
+export function H3({ className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
-      className={cn(
-        "scroll-m-20 text-xl font-semibold tracking-normal",
-        className
-      )}
+      className={cn("scroll-m-20 text-sm font-semibold", className)}
       {...props}
     />
   );
 }
-export function H4({ className, ...props }: Props) {
+export function H4({ className, ...props }: ComponentProps<"h4">) {
   return (
     <h4
-      className={cn(
-        "scroll-m-20 text-lg font-semibold tracking-normal",
-        className
-      )}
+      className={cn("scroll-m-20 text-sm font-medium", className)}
       {...props}
     />
   );
 }
-export function P({ className, ...props }: Props) {
+export function P({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
-        "leading-7 [&:not(:first-child)]:mt-6 font-light",
-        className
+        "text-sm leading-6 [&:not(:first-child)]:mt-4 font-light",
+        className,
       )}
       {...props}
     />
   );
 }
-export function List({ className, ...props }: Props) {
+export function List({ className, ...props }: ComponentProps<"ul">) {
   return (
     <ul
-      className={cn("my-6 ml-6 list-disc [&>li]:mt-2", className)}
+      className={cn("my-4 ml-5 list-disc text-sm [&>li]:mt-1.5", className)}
       {...props}
     />
   );
 }
-export function OrderedList({ className, ...props }: Props) {
+export function OrderedList({ className, ...props }: ComponentProps<"ol">) {
   return (
-    <ul
-      className={cn("my-6 ml-6 list-disc [&>li]:mt-2", className)}
+    <ol
+      className={cn("my-4 ml-5 list-decimal text-sm [&>li]:mt-1.5", className)}
       {...props}
     />
   );
 }
-
-export function Blockquote({ className, ...props }: Props) {
+export function Blockquote({ className, ...props }: ComponentProps<"blockquote">) {
   return (
     <blockquote
-      className={cn("mt-6 border-l-2 pl-6 italic", className)}
+      className={cn("mt-4 border-l-2 pl-4 italic text-sm", className)}
       {...props}
     />
   );
 }
-export function Code({ className, ...props }: Props) {
+export function Code({ className, ...props }: ComponentProps<"code">) {
   return (
     <code
-      className={cn("bg-gray-900 p-[2px] rounded text-sm", className)}
+      className={cn("bg-gray-900 px-1 py-px rounded text-xs", className)}
       {...props}
     />
   );
 }
-export function Pre({ className, ...props }: Props) {
+export function Pre({ className, ...props }: ComponentProps<"pre">) {
   return (
     <pre
       className={cn(
-        "bg-gray-900 text-white p-2 rounded text-sm overflow-auto",
-        className
+        "my-4 bg-gray-900 text-white p-3 rounded text-xs leading-5 overflow-auto [&_code]:p-0 [&_code]:bg-transparent",
+        className,
       )}
       {...props}
     />
   );
 }
-
-export function Bold({ className, ...props }: Props) {
+export function Bold({ className, ...props }: ComponentProps<"strong">) {
   return <strong className={cn("font-semibold", className)} {...props} />;
 }
-
-export function Link({ className, children, ...props }: Props) {
+export function Link({ className, children, ...props }: ComponentProps<"a">) {
   return (
     <a
       className={cn(
         "text-blue-500 hover:underline inline-flex gap-[2px] items-center",
-        className
+        className,
       )}
-      {...props}
       target="_blank"
+      rel="noreferrer"
+      {...props}
     >
-      {children} <ArrowUpRight size={16} strokeWidth={1} />
+      {children} <ArrowUpRight size={12} strokeWidth={1.5} />
     </a>
   );
 }
