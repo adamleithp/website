@@ -85,7 +85,8 @@ function HomePage() {
             href="https://x.com/adamleithp"
             className="text-[#f2f2f2] hover:text-[#adadad]"
           >
-            X
+            <span aria-hidden="true">𝕏</span>
+            <span className="sr-only">X</span>
           </ExternalLink>
           .
         </P>
