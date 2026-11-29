@@ -73,12 +73,19 @@ function HomePage() {
           >
             LinkedIn
           </ExternalLink>
-          , and{" "}
+          ,{" "}
           <ExternalLink
             href="https://github.com/adamleithp"
             className="text-[#f2f2f2] hover:text-[#adadad]"
           >
             GitHub
+          </ExternalLink>
+          , and{" "}
+          <ExternalLink
+            href="https://x.com/adamleithp"
+            className="text-[#f2f2f2] hover:text-[#adadad]"
+          >
+            X
           </ExternalLink>
           .
         </P>
