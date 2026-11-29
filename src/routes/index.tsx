@@ -62,8 +62,7 @@ function HomePage() {
             PostHog
           </ExternalLink>
           . I specialize in building fast & accessible web applications using
-          modern technologies with a high attention to detail in terms of design
-          and user experience. I write about <Bold>frontend development</Bold>,{" "}
+          modern technologies with a high attention to detail. I write about <Bold>frontend development</Bold>,{" "}
           <Bold>design</Bold> and <Bold>user experience</Bold>.
         </P>
         <P className="text-gray-300">
