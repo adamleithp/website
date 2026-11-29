@@ -19,13 +19,21 @@ function ExternalLink({
   href,
   className,
   children,
+  label,
 }: {
   href: string;
   className: string;
   children: React.ReactNode;
+  label?: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={`underline ${className}`}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className={`underline ${className}`}
+    >
       {children}
     </a>
   );
@@ -84,9 +92,9 @@ function HomePage() {
           <ExternalLink
             href="https://x.com/adamleithp"
             className="text-[#f2f2f2] hover:text-[#adadad]"
+            label="X"
           >
-            <span aria-hidden="true">𝕏</span>
-            <span className="sr-only">X</span>
+            𝕏
           </ExternalLink>
           .
         </P>
