@@ -128,7 +128,7 @@ function DynamicFieldError({ field }: { field: DynamicFieldData }) {
   const { errors } = formState;
   const error = errors[field.fieldName];
   return error ? (
-    <Label className="text-red-500 text-xs">{error.message?.toString()}</Label>
+    <Label className="text-red-500 text-[11px]">{error.message?.toString()}</Label>
   ) : null;
 }
 

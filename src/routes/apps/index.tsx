@@ -23,7 +23,7 @@ function AppsPage() {
             className="block -mx-3 rounded-md px-3 py-3 space-y-1 transition-colors hover:bg-gray-900"
           >
             <H3>Dynamic form builder (POC)</H3>
-            <p className="text-xs leading-5 text-gray-400">
+            <p className="text-[11px] leading-5 text-gray-400">
               Generate highly functional forms from a JSON API with React hook
               form, yup validation.
             </p>

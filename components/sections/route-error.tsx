@@ -16,14 +16,14 @@ export function RouteError({ error, reset }: ErrorComponentProps) {
 
   return (
     <section role="alert" className="container py-16 space-y-4">
-      <h1 className="text-lg font-semibold text-gray-100">
+      <h1 className="text-base font-semibold text-gray-100">
         Something went wrong
       </h1>
       <p className="text-gray-400">
         This page failed to render. Try again, or head back home.
       </p>
       {import.meta.env.DEV && error instanceof Error ? (
-        <pre className="bg-gray-900 text-red-300 p-3 rounded text-xs overflow-auto whitespace-pre-wrap">
+        <pre className="bg-gray-900 text-red-300 p-3 rounded text-[11px] overflow-auto whitespace-pre-wrap">
           {error.message}
         </pre>
       ) : null}

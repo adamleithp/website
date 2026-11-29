@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         this.props.fallback ?? (
-          <p role="alert" className="text-xs text-gray-400">
+          <p role="alert" className="text-[11px] text-gray-400">
             This example failed to load.{" "}
             <button
               className="underline"

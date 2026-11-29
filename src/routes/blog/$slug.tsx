@@ -46,7 +46,7 @@ function PostPage() {
     <article className="container py-12 sm:py-16 space-y-8">
       <Link
         to="/"
-        className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-300"
+        className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-gray-300"
       >
         <ArrowLeft size={12} /> Back
       </Link>

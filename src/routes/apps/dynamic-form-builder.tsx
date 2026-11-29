@@ -54,7 +54,7 @@ function FormBuilderPage() {
       <Separator />
       <div className="space-y-3">
         <H3>Todo:</H3>
-        <ul className="space-y-1.5 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-2">
+        <ul className="space-y-1.5 text-xs [&_li]:flex [&_li]:items-center [&_li]:gap-2">
           {TODO.map(([done, label], i) => (
             <li key={i}>
               <Checkbox checked={done} disabled /> {label}

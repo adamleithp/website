@@ -83,7 +83,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background text-foreground text-sm;
+    @apply bg-background text-foreground text-xs;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

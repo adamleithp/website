@@ -87,7 +87,7 @@ function HomePage() {
       <Separator />
 
       <section aria-labelledby="writing" className="space-y-3">
-        <h2 id="writing" className="text-xs font-medium uppercase tracking-wider text-gray-500">
+        <h2 id="writing" className="text-[11px] font-medium uppercase tracking-wider text-gray-500">
           Writing
         </h2>
         <BlogPostList posts={posts} />
