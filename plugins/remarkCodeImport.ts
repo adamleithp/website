@@ -1,31 +1,23 @@
 import fs from "fs";
 import path from "path";
-import { Plugin } from "unified";
+import type { Root } from "mdast";
 import { visit } from "unist-util-visit";
-import { Node } from "unist";
 
-interface CodeNode extends Node {
-  lang?: string;
-  meta?: string;
-  value: string;
-}
+/**
+ * Replaces the body of fenced code blocks that carry a `filepath="..."` meta
+ * with the contents of that file (relative to the project root).
+ */
+export default function remarkCodeImport() {
+  return (tree: Root) => {
+    visit(tree, "code", (node) => {
+      const filePath = node.meta?.match(/filepath="(.+?)"/)?.[1];
+      if (!filePath) return;
 
-const remarkCodeImport: Plugin = () => {
-  return (tree) => {
-    visit(tree, "code", (node: CodeNode) => {
-      const { meta } = node;
-
-      if (meta && meta.includes("filepath=")) {
-        const match = meta.match(/filepath="(.+?)"/);
-        const filePath = match && match[1];
-
-        if (filePath) {
-          const fullPath = path.join(process.cwd(), filePath);
-          node.value = fs.readFileSync(fullPath, "utf8");
-        }
+      const fullPath = path.join(process.cwd(), filePath);
+      if (!fs.existsSync(fullPath)) {
+        throw new Error(`[remarkCodeImport] File not found: ${filePath}`);
       }
+      node.value = fs.readFileSync(fullPath, "utf8").trimEnd();
     });
   };
-};
-
-export default remarkCodeImport;
+}

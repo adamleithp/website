@@ -1,4 +1,3 @@
-"use client";
 import { EyeIcon, EyeOff, SearchIcon, XCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useRef, useEffect } from "react";

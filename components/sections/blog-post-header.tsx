@@ -1,17 +1,7 @@
-import { H1, H2, H3, P } from "@/components/ui/typography";
-import { PostMeta } from "@/lib/posts";
+import { H1, H2, H3 } from "@/components/ui/typography";
+import type { PostMeta } from "@/lib/posts";
 import { BlogPostDate } from "./blog-post-date";
 import { BlogPostTags } from "./blog-post-tags";
-import dynamic from "next/dynamic";
-import { TextSkeleton } from "../examples/text-skeleton";
-
-const BlogPostPageView = dynamic(
-  () => import("./blog-post-page-view").then((mod) => mod.BlogPostPageView),
-  {
-    ssr: false,
-    loading: () => <TextSkeleton>1K page views</TextSkeleton>,
-  }
-);
 
 export function BlogPostHeader({
   post,
@@ -20,30 +10,25 @@ export function BlogPostHeader({
   post: PostMeta;
   variant?: "page" | "list";
 }) {
+  const isPage = variant === "page";
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <div className="flex gap-4 items-center">
-          <span className="text-sm text-gray-400 w-auto">
-            <BlogPostDate date={post.date} />{" "}
-          </span>
-          <span className="text-sm text-gray-400 w-auto">
-            <BlogPostPageView slug={post.slug} />{" "}
-          </span>
-        </div>
-        {variant === "page" ? (
-          <H1>{post.title}</H1>
-        ) : (
-          <H3 className="block">{post.title}</H3>
-        )}
-        {variant === "page" ? (
-          <H2 className="text-gray-300 font-normal">{post.description}</H2>
-        ) : (
-          <P className="text-gray-300">{post.description}</P>
-        )}
-      </div>
-
-      <BlogPostTags tags={post.tags} />
+    <div className={isPage ? "space-y-3" : "space-y-1.5"}>
+      <span className="block text-[11px] text-gray-500">
+        <BlogPostDate date={post.date} />
+      </span>
+      {isPage ? (
+        <H1 className="text-gray-100">{post.title}</H1>
+      ) : (
+        <H3 className="text-gray-100">{post.title}</H3>
+      )}
+      {isPage ? (
+        <H2 className="text-xs text-gray-400 font-normal mt-0">
+          {post.description}
+        </H2>
+      ) : (
+        <p className="text-[11px] leading-5 text-gray-400">{post.description}</p>
+      )}
+      {isPage ? <BlogPostTags tags={post.tags} /> : null}
     </div>
   );
 }

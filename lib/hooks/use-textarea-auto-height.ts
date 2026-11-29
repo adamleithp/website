@@ -1,7 +1,7 @@
 import { RefObject, useLayoutEffect } from "react";
 
 interface UseTextareaAutoHeightProps {
-  ref: RefObject<HTMLTextAreaElement>;
+  ref: RefObject<HTMLTextAreaElement | null>;
   autoHeight?: boolean;
 }
 export const useTextareaAutoHeight = ({

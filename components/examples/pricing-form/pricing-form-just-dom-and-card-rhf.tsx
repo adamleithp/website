@@ -1,4 +1,3 @@
-"use client";
 
 import { cn } from "@/lib/utils";
 import { pricingData, PricingValueT } from "./pricing-data";
@@ -55,7 +54,7 @@ export function PricingForm() {
             <RadioGroup
               className="flex gap-12"
               onValueChange={field.onChange}
-              defaultValue={field.value}
+              value={field.value}
             >
               <ul className="grid grid-cols-1 lg:grid-cols-4 gap-4 max-w-[400px] lg:max-w-none">
                 {/* Loop over the pricing data and create a card for each option */}

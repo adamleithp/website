@@ -1,58 +1,49 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
+import type { MDXContent } from "mdx/types";
+import posts from "virtual:posts";
 
-const postsDirectory = path.join(process.cwd(), "content");
+export type { PostMeta } from "../plugins/posts";
 
-export interface PostMeta {
-  title: string;
-  description: string;
-  date: string;
-  slug: string;
-  content: string;
-  tags: string[];
-  published?: boolean;
+// Each post compiles to its own chunk at build time; nothing is fetched or
+// parsed at runtime.
+const loaders = import.meta.glob<MDXContent>("/content/*.mdx", {
+  import: "default",
+});
+
+const loaded = new Map<string, MDXContent>();
+const pending = new Map<string, Promise<MDXContent>>();
+
+export function getAllPosts() {
+  return posts;
 }
 
-export function getAllPosts(): PostMeta[] {
-  const fileNames = fs.readdirSync(postsDirectory);
-
-  // only published
-  const publishedFiles = fileNames.filter((fileName) => {
-    const fullPath = path.join(postsDirectory, fileName);
-    const fileContents = fs.readFileSync(fullPath, "utf8");
-    const { data } = matter(fileContents);
-    return data.published === true;
-  }, []);
-
-  return publishedFiles
-    .map((fileName) => {
-      const slug = fileName.replace(/\.mdx$/, "");
-      const fullPath = path.join(postsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-
-      const { data, content } = matter(fileContents);
-
-      return {
-        slug,
-        title: data.title,
-        description: data.description,
-        date: data.date,
-        tags: data.tags,
-        content,
-      } as PostMeta;
-    })
-    .sort((a, b) => parseInt(b.date) - parseInt(a.date));
+export function getPost(slug: string) {
+  return posts.find((post) => post.slug === slug);
 }
 
-export function getPostBySlug(slug: string): PostMeta {
-  const posts = getAllPosts();
+export function loadPostContent(slug: string): Promise<MDXContent> {
+  const existing = pending.get(slug);
+  if (existing) return existing;
 
-  return posts.find((post) => post.slug === slug) as PostMeta;
+  const loader = loaders[`/content/${slug}.mdx`];
+  if (!loader) {
+    return Promise.reject(new Error(`No content found for post "${slug}"`));
+  }
+
+  const promise = loader().then(
+    (Content) => {
+      loaded.set(slug, Content);
+      return Content;
+    },
+    (error) => {
+      // Allow a retry from the error boundary.
+      pending.delete(slug);
+      throw error;
+    },
+  );
+  pending.set(slug, promise);
+  return promise;
 }
 
-export const readCode = (filePath: string) => {
-  const fullPath = path.join(process.cwd(), filePath);
-  const fileContents = fs.readFileSync(fullPath, "utf8");
-  return fileContents;
-};
+export function getLoadedPostContent(slug: string) {
+  return loaded.get(slug);
+}
